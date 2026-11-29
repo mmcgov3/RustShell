@@ -27,8 +27,18 @@ fn lsh_loop() {
             break;
         } 
 
+
+        // TODO: 
+        //    - use proc.args() to specify a list of args (that can be cmd_full[1:])
+        //    - work on creating processes with spawn() instead of output()
+              
         // Otherwise execute the command
-        let exe = Command::new(cmd).arg(&cmd_full[1]).output().expect("command should execute as expected");
+        std::io::stdout().flush().expect("Failed to flush stdout");
+        let proc = Command::new(cmd).arg(&cmd_full[1]).output().expect("command should execute as expected");
+        
+        // Print output (if available)
+        //std::io::stdout().flush().expect("Failed to flush stdout");
+        print!("{}", String::from_utf8(proc.stdout).unwrap());
 
     }
     
