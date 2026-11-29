@@ -1,5 +1,8 @@
+use std::io::{stdin, stdout, Write};
+use std::process::{Command};
+
 fn lsh_loop() {
-    use std::io::{stdin, stdout, Write};
+
 
     loop {
         // Print a command indicator
@@ -16,11 +19,17 @@ fn lsh_loop() {
         // Break the command into arguments
         let cmd_full: Vec<String> = inp_trimmed.split(' ').map(ToString::to_string).collect();
         let cmd: &String = &cmd_full[0];
+
+        // End session if kill is called
         if cmd == "kill" || cmd == "kill bye" {
-            print!("Death\n");
+            print!("Exit\n");
             //print!("{}\n", &cmd_full[1]);
             break;
         } 
+
+        // Otherwise execute the command
+        let exe = Command::new(cmd).arg(&cmd_full[1]).output().expect("command should execute as expected");
+
     }
     
 }
